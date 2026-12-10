@@ -21,3 +21,171 @@ class Solution {
         }
     }
 }
+
+Ques2
+LC-217 Contains Duplicate
+Brute Force
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (nums[i] == nums[j])
+                    return true;
+            }
+        }
+        return false;
+    }
+}
+BETTER
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        for (int i = 1; i < n; i++) {
+            if (nums[i] == nums[i - 1])
+                return true;
+        }
+        return false;
+    }
+}
+OPTIMAL
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Set<Integer> hashset = new HashSet<>();
+        for(int i=0;i<nums.length;i++)
+        {
+            if(!hashset.add(nums[i]))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+Ques 3
+LC-189- Rotating Array by k moves
+Brute Force
+class Solution {
+    public void rotate(int[] nums, int k) {
+      int n=nums.length;
+      for(int j=1;j<=k;j++)
+      {
+        int temp=nums[n-1];
+        for(int i=n-2; i>=0; i--)
+        {
+            nums[i+1]=nums[i];
+        }
+        nums[0]=temp;
+      }   
+    }
+}
+
+Optimal
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;
+        Reverse(nums, 0, n - 1);
+        Reverse(nums, 0, k - 1);
+        Reverse(nums, k, n - 1);
+    }
+    void Reverse(int[] nums, int s, int e) {
+        while (e > s) {
+            int temp = nums[s];
+            nums[s] = nums[e];
+            nums[e] = temp;
+            s++;
+            e--;
+        }
+    }
+}
+
+Ques4 
+LC-238 - Product of array except self
+Brute Force
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int a=nums.length;
+        int p1=1;
+        int p2=1;
+        int[] p= new int[a];
+        for(int i=0;i<a;i++)
+        {
+            for(int j=0;j<i;j++)
+            {
+                p1=p1*nums[j];
+            }
+            for(int k=i+1;k<a;k++)
+            {
+                p2=p2*nums[k];
+            }
+            p[i]=p1*p2;
+            p1=1;
+            p2=1;
+        }
+        return p;
+    }
+}
+
+Ques 5
+LC-75 Color Sort
+Brute Force
+class Solution {
+    public void sortColors(int[] nums) {
+        for(int i=0;i<nums.length;i++)
+        {
+           for(int j=i+1;j<nums.length;j++)
+           {
+            if(nums[i]>nums[j])
+            {
+                int temp=nums[i];
+                nums[i]=nums[j];
+                nums[j]=temp;
+            }
+           }
+        }
+    }
+}
+
+Optimal
+class Solution {
+    public void sortColors(int[] nums) {
+
+
+        //TC:O(N)
+        int countZero = 0;
+        int countOne = 0;
+        int countTwo = 0;
+
+
+        for(int i : nums){
+            if(i == 0 ){
+                countZero++;
+            }
+            else if(i == 1 ){
+                countOne++;
+            }else{
+                countTwo++;
+            }
+        }
+
+        int idx = 0;
+        while(countZero > 0){
+            nums[idx++] = 0;
+            countZero--;
+        }
+
+        while(countOne > 0){
+            nums[idx++] = 1;
+            countOne--;
+        }
+
+        while(countTwo > 0){
+            nums[idx++] = 2;
+            countTwo--;
+        }
+    }
+}
+
