@@ -66,13 +66,44 @@ class Solution {
         int[] ans = new int[n];
 
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]) 
+            while (!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]) {
                 st.pop();
-
-            if(!st.isEmpty())
+            }
+            if (!st.isEmpty()) {
                 ans[i] = st.peek() - i;
-                st.push(i);    
+            }
+            st.push(i);
         }
         return ans;
+    }
+}
+
+Recursion 
+Question - 3
+Factorial of a Number 
+public class Main
+{
+    
+    static int factorial(int n) {
+        if(n == 0 || n == 1){
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }    
+    
+	public static void main(String[] args) {
+		int n = 5;
+		System.out.println(factorial(n));
+	}
+}
+
+Question - 4
+Fibonnaci Series 
+Leetcode 509 
+class Solution {
+    public int fib(int n) {
+        if(n == 0) return 0;
+        if(n == 1 || n == 2) return 1;
+       return fib(n - 1) + fib(n - 2); 
     }
 }
